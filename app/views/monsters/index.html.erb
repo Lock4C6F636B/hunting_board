@@ -1,0 +1,11 @@
+<div class="page-header">
+  <h1>Monsters</h1>
+  <%= link_to "+ Add Monster", new_monster_path, class: "btn btn-primary" %>
+</div>
+
+<%= render "shared/character_index",
+    characters: @characters,
+    unique_field: :race,
+    placeholder_icon: "👹",
+    show_path: method(:monster_path),
+    edit_path: method(:edit_monster_path) %>

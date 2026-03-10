@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  hunters: one
+  monsters: one
+  location: MyString
+  start_date: 2026-03-10
+  end_date: 2026-03-10
+  status: MyString
+  notes: MyText
+
+two:
+  hunters: two
+  monsters: two
+  location: MyString
+  start_date: 2026-03-10
+  end_date: 2026-03-10
+  status: MyString
+  notes: MyText

@@ -1,0 +1,18 @@
+current directory: /home/kasumi/programming/hunting_board/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+/usr/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/kasumi/programming/hunting_board/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260310-98253-w44vwr sitelibdir\=./.gem.20260310-98253-w44vwr clean
+
+current directory: /home/kasumi/programming/hunting_board/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260310-98253-w44vwr sitelibdir\=./.gem.20260310-98253-w44vwr
+compiling websocket_mask.c
+linking shared-object websocket_mask.so
+
+current directory: /home/kasumi/programming/hunting_board/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260310-98253-w44vwr sitelibdir\=./.gem.20260310-98253-w44vwr install
+/usr/bin/install -c -m 0755 websocket_mask.so ./.gem.20260310-98253-w44vwr
+
+current directory: /home/kasumi/programming/hunting_board/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260310-98253-w44vwr sitelibdir\=./.gem.20260310-98253-w44vwr clean

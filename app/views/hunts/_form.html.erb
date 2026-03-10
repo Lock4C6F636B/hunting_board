@@ -1,0 +1,64 @@
+<%= form_with model: hunt, class: "form" do |f| %>
+  <% if hunt.errors.any? %>
+    <div class="error-box">
+      <strong><%= hunt.errors.count %> error(s):</strong>
+      <ul>
+        <% hunt.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-row">
+    <div class="form-group">
+      <%= f.label :hunters_id, "Hunter" %>
+      <%= f.select :hunters_id, 
+          @hunters.map { |h| [h.name, h.id] }, 
+          { prompt: "Select a hunter" }, 
+          { class: "form-control", required: true } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :monsters_id, "Monster" %>
+      <%= f.select :monsters_id, 
+          @monsters.map { |m| [m.name, m.id] }, 
+          { prompt: "Select a monster" }, 
+          { class: "form-control", required: true } %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <%= f.label :location %>
+      <%= f.text_field :location, class: "form-control", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :status %>
+      <%= f.select :status, 
+          [["Active", "active"], ["Monster Slain", "monster_slain"], ["Hunter Killed", "hunter_killed"]], 
+          { prompt: "Select status" }, 
+          { class: "form-control", required: true } %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <%= f.label :start_date %>
+      <%= f.date_field :start_date, class: "form-control" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :end_date %>
+      <%= f.date_field :end_date, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :notes %>
+    <%= f.text_area :notes, class: "form-control", rows: 4 %>
+  </div>
+
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>

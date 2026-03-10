@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  specialization: MyString
+  rank: 1
+  skills: MyText
+  origin: MyString
+  description: MyText
+  image_path: MyString
+
+two:
+  name: MyString
+  specialization: MyString
+  rank: 1
+  skills: MyText
+  origin: MyString
+  description: MyText
+  image_path: MyString

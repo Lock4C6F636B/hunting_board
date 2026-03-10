@@ -1,0 +1,11 @@
+<div class="page-header">
+  <h1>Hunters</h1>
+  <%= link_to "+ Register Hunter", new_hunter_path, class: "btn btn-primary" %>
+</div>
+
+<%= render "shared/character_index",
+    characters: @characters,
+    unique_field: :specialization,
+    placeholder_icon: "⚔️",
+    show_path: method(:hunter_path),
+    edit_path: method(:edit_hunter_path) %>

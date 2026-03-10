@@ -1,0 +1,45 @@
+<div class="character-show">
+
+  <%# Left column %>
+  <div class="character-left">
+    <div class="character-picture">
+      <% if character.image_path.present? %>
+        <%= image_tag character.image_path, alt: character.name %>
+      <% else %>
+        <div class="picture-placeholder"><%= placeholder_icon %></div>
+      <% end %>
+    </div>
+    <div class="character-name"><%= character.name %></div>
+    <div class="character-bottom-meta">
+      <span class="badge badge-rank">Rank <%= character.rank %></span>
+      <% if character.origin.present? %>
+        <span class="character-origin"><%= character.origin %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Right column %>
+  <div class="character-right">
+    <div class="character-actions">
+      <%= link_to "Hunts", hunts_path, class: "btn btn-sm" %>
+      <%= link_to "Edit", edit_path, class: "btn btn-sm btn-secondary" %>
+      <%= link_to "Delete", delete_path, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+    </div>
+
+    <div class="character-section">
+      <h3>Skills</h3>
+      <p><%= character.skills.present? ? character.skills : "—" %></p>
+    </div>
+
+    <div class="character-section">
+      <h3><%= unique_label %></h3>
+      <p><%= character.send(unique_field).present? ? character.send(unique_field) : "—" %></p>
+    </div>
+
+    <div class="character-section">
+      <h3>Description</h3>
+      <p><%= character.description.present? ? character.description : "—" %></p>
+    </div>
+  </div>
+
+</div>

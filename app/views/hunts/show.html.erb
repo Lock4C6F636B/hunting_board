@@ -1,0 +1,64 @@
+<div class="page-header">
+  <h1><%= @hunt.hunter.name %> vs <%= @hunt.monster.name %></h1>
+  <div>
+    <%= link_to "← Hunts", hunts_path, class: "btn" %>
+    <%= link_to "Edit", edit_hunt_path(@hunt), class: "btn btn-secondary" %>
+    <%= link_to "Delete", hunt_path(@hunt), data: { turbo_method: :delete, turbo_confirm: "Delete this hunt?" }, class: "btn btn-danger" %>
+  </div>
+</div>
+
+<div class="hunt-show">
+
+  <%# Left - Hunter %>
+  <div class="hunt-show-side">
+    <div class="hunt-show-picture">
+      <% if @hunt.hunter.image_path.present? %>
+        <%= image_tag @hunt.hunter.image_path, alt: @hunt.hunter.name %>
+      <% else %>
+        <div class="picture-placeholder">⚔️</div>
+      <% end %>
+    </div>
+    <div class="hunt-show-label"><%= link_to @hunt.hunter.name, hunter_path(@hunt.hunter) %></div>
+    <div class="hunt-show-sublabel">Rank <%= @hunt.hunter.rank %></div>
+  </div>
+
+  <%# Middle - Hunt details %>
+  <div class="hunt-show-center">
+    <div class="hunt-detail-box">
+      <span class="hunt-detail-label">Start Date</span>
+      <span class="hunt-detail-value"><%= @hunt.start_date&.strftime("%B %d, %Y") || "—" %></span>
+    </div>
+    <div class="hunt-detail-box">
+      <span class="hunt-detail-label">End Date</span>
+      <span class="hunt-detail-value"><%= @hunt.end_date&.strftime("%B %d, %Y") || "ongoing" %></span>
+    </div>
+    <div class="hunt-detail-box">
+      <span class="hunt-detail-label">Status</span>
+      <span class="status-badge status-<%= @hunt.status %>"><%= @hunt.status || "—" %></span>
+    </div>
+    <div class="hunt-detail-box">
+      <span class="hunt-detail-label">Location</span>
+      <span class="hunt-detail-value"><%= @hunt.location || "—" %></span>
+    </div>
+    <% if @hunt.notes.present? %>
+      <div class="hunt-detail-box hunt-notes">
+        <span class="hunt-detail-label">Notes</span>
+        <span class="hunt-detail-value"><%= @hunt.notes %></span>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Right - Monster %>
+  <div class="hunt-show-side">
+    <div class="hunt-show-picture">
+      <% if @hunt.monster.image_path.present? %>
+        <%= image_tag @hunt.monster.image_path, alt: @hunt.monster.name %>
+      <% else %>
+        <div class="picture-placeholder">👹</div>
+      <% end %>
+    </div>
+    <div class="hunt-show-label"><%= link_to @hunt.monster.name, monster_path(@hunt.monster) %></div>
+    <div class="hunt-show-sublabel">Rank <%= @hunt.monster.rank %></div>
+  </div>
+
+</div>
