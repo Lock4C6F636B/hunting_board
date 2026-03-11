@@ -5,6 +5,6 @@ class MonstersController < CharacterController
   	end
 
   	def child_params
-  	  params.require(:monster).permit(:name, :race, :rank, :skills, :origin, :description, :image_path)
+  	  params.require(:monster).permit(:name, :race, :rank, :skills, :origin, :description, :portrait)
   	end
 end

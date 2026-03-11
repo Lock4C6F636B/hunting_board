@@ -1,7 +1,8 @@
 <%= render "shared/character_show",
     character: @character,
-    unique_field: :specialization,
-    unique_label: "Specialization",
+    unique_field: :profession,
+    unique_label: "Profession",
     placeholder_icon: "⚔️",
     edit_path: edit_hunter_path(@character),
-    delete_path: hunter_path(@character) %>
+    delete_path: hunter_path(@character) 
+%>

@@ -4,13 +4,13 @@
       <strong><%= hunt.errors.count %> error(s):</strong>
       <ul>
         <% hunt.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
+          <li><%= msg %></li> <!-- <li> is list -->
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div class="form-row">
+  <div class="form-row"> #div is just container
     <div class="form-group">
       <%= f.label :hunters_id, "Hunter" %>
       <%= f.select :hunters_id, 

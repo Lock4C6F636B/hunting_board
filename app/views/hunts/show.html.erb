@@ -12,8 +12,8 @@
   <%# Left - Hunter %>
   <div class="hunt-show-side">
     <div class="hunt-show-picture">
-      <% if @hunt.hunter.image_path.present? %>
-        <%= image_tag @hunt.hunter.image_path, alt: @hunt.hunter.name %>
+      <% if @hunt.hunter.portrait.attached? %>
+        <%= image_tag @hunt.hunter.portrait, alt: @hunt.hunter.name %>
       <% else %>
         <div class="picture-placeholder">⚔️</div>
       <% end %>
@@ -51,8 +51,8 @@
   <%# Right - Monster %>
   <div class="hunt-show-side">
     <div class="hunt-show-picture">
-      <% if @hunt.monster.image_path.present? %>
-        <%= image_tag @hunt.monster.image_path, alt: @hunt.monster.name %>
+      <% if @hunt.monster.portrait.attached? %>
+        <%= image_tag @hunt.monster.portrait, alt: @hunt.monster.name %>
       <% else %>
         <div class="picture-placeholder">👹</div>
       <% end %>

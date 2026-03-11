@@ -1,10 +1,9 @@
 <div class="character-show">
-
   <%# Left column %>
   <div class="character-left">
     <div class="character-picture">
-      <% if character.image_path.present? %>
-        <%= image_tag character.image_path, alt: character.name %>
+      <% if character.portrait.attached? %>
+        <%= image_tag character.portrait, alt: character.name %>
       <% else %>
         <div class="picture-placeholder"><%= placeholder_icon %></div>
       <% end %>

@@ -2,23 +2,26 @@
   <% characters.each do |character| %>
     <div class="character-card">
       <div class="character-card-image">
-        <% if character.image_path.present? %>
-          <%= image_tag character.image_path, alt: character.name %>
-        <% else %>
-          <%= placeholder_icon %>
-        <% end %>
+       <% if character.portrait.attached? %>
+         <%= image_tag character.portrait, alt: character.name %>
+       <% else %>
+         <%= placeholder_icon %>
+       <% end %>
       </div>
+
       <div class="character-card-body">
         <div class="character-card-name"><%= link_to character.name, show_path.(character) %></div>
         <div class="character-card-meta">
-          <span class="badge badge-rank">Rank <%= character.rank %></span>
+          <span class="badge badge-rank">Rank: <%= character.rank %></span>
           <% if character.send(unique_field).present? %>
-            <span class="badge badge-spec"><%= character.send(unique_field) %></span>
+            <span class="badge badge-spec"><%= unique_label %>: <%= character.send(unique_field) %></span>
           <% end %>
         </div>
+
         <% if character.origin.present? %>
-          <p class="character-card-desc">📍 <%= character.origin %></p>
+          <p class="character-card-desc">Origin: <%= character.origin %></p>
         <% end %>
+        
         <div class="character-card-actions">
           <%= link_to "View", show_path.(character), class: "btn btn-sm" %>
           <%= link_to "Edit", edit_path.(character), class: "btn btn-sm btn-secondary" %>

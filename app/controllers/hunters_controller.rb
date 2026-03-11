@@ -6,6 +6,6 @@ class HuntersController < CharacterController
   	end
 
    	def child_params
-  		params.require(:hunter).permit(:name, :specialization, :rank, :skills, :origin, :description, :image_path)
+  		params.require(:hunter).permit(:name, :profession, :rank, :skills, :origin, :description, :portrait)
 	end
 end
