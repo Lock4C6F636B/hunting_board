@@ -19,7 +19,9 @@
       <% end %>
     </div>
     <div class="hunt-show-label"><%= link_to @hunt.hunter.name, hunter_path(@hunt.hunter) %></div>
-    <div class="hunt-show-sublabel">Rank <%= @hunt.hunter.rank %></div>
+    <div class="hunt-show-sublabel">
+      Rank <%= @hunt.hunter.rank %> Profession <%= @hunt.hunter.profession %>
+    </div>
   </div>
 
   <%# Middle - Hunt details %>
@@ -58,7 +60,9 @@
       <% end %>
     </div>
     <div class="hunt-show-label"><%= link_to @hunt.monster.name, monster_path(@hunt.monster) %></div>
-    <div class="hunt-show-sublabel">Rank <%= @hunt.monster.rank %></div>
+    <div class="hunt-show-sublabel">
+      Rank <%= @hunt.monster.rank %> Race <%= @hunt.monster.race %>
+    </div>
   </div>
 
 </div>

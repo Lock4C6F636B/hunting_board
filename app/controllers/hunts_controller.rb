@@ -3,7 +3,13 @@ class HuntsController < ApplicationController
   #call set product before show, edit, update, destroy
 
   def index
-    @hunts = Hunt.all
+    if params[:hunter_id]
+      @hunts = Hunt.where(hunters_id: params[:hunter_id]).includes(:hunter, :monster)
+    elsif params[:monster_id]
+      @hunts = Hunt.where(monsters_id: params[:monster_id]).includes(:hunter, :monster)
+    else
+      @hunts = Hunt.all.includes(:hunter, :monster)
+    end
   end
 
   def show

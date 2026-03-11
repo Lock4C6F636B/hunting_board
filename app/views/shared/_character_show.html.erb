@@ -11,28 +11,25 @@
     <div class="character-name"><%= character.name %></div>
     <div class="character-bottom-meta">
       <span class="badge badge-rank">Rank <%= character.rank %></span>
-      <% if character.origin.present? %>
-        <span class="character-origin"><%= character.origin %></span>
-      <% end %>
+      <span class="badge badge-spec"><%= unique_label %>: <%= character.send(unique_field) %></span>
     </div>
   </div>
 
   <%# Right column %>
   <div class="character-right">
     <div class="character-actions">
-      <%= link_to "Hunts", hunts_path, class: "btn btn-sm" %>
+      <%= link_to "Hunts", hunts_path(hunts_filter), class: "btn btn-sm" %>
       <%= link_to "Edit", edit_path, class: "btn btn-sm btn-secondary" %>
       <%= link_to "Delete", delete_path, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
     </div>
 
+    <% if character.origin.present? %>
+      <span class="character-card-desc">Origin: <%= character.origin %></span>
+    <% end %>
+
     <div class="character-section">
       <h3>Skills</h3>
       <p><%= character.skills.present? ? character.skills : "—" %></p>
-    </div>
-
-    <div class="character-section">
-      <h3><%= unique_label %></h3>
-      <p><%= character.send(unique_field).present? ? character.send(unique_field) : "—" %></p>
     </div>
 
     <div class="character-section">

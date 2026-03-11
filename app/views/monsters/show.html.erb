@@ -4,5 +4,6 @@
     unique_label: "Race",
     placeholder_icon: "👹",
     edit_path: edit_monster_path(@character),
-    delete_path: monster_path(@character) 
+    delete_path: monster_path(@character),
+    hunts_filter: { monster_id: @character.id } 
 %>
