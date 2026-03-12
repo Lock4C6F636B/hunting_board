@@ -1,9 +1,4 @@
-<div class="page-header">
-  <h1>Edit Hunter</h1>
-  <%= link_to "← Back", hunter_path(@character), class: "btn" %>
-</div>
-
-<%= render "shared/form", 
+<%= render "shared/character_form", 
     character: @character, 
     unique_field: :profession, 
     unique_label: "Profession" 

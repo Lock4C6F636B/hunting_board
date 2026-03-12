@@ -1,0 +1,55 @@
+<%= form_with model: character, class: "character-show", multipart: true do |f| %>
+  <% if character.errors.any? %>
+    <div class="error-box" style="grid-column: 1 / -1;">
+      <strong><%= character.errors.count %> error(s):</strong>
+      <ul>
+        <% character.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Left column %>
+  <div class="character-left">
+    <div class="character-form-picture">
+      <% if character.portrait.attached? %>
+        <%= image_tag character.portrait, alt: character.name %>
+      <% else %>
+        <img class="character-preview-image" style="display:none;" />
+      <% end %>
+    </div>
+    <div class="character-section">
+      <h3>Portrait</h3>
+      <%= f.file_field :portrait, class: "character-section-input", accept: "image/*" %>
+    </div>
+    <div class="character-name">
+      <%= f.text_field :name, class: "character-section-input", placeholder: "Name", required: true %>
+    </div>
+    <div class="character-bottom-meta">
+      <%= f.select :rank, ["SSS","SS","S","A","B","C","D","E","F"],
+          { prompt: "Rank" },
+          { class: "character-section-input" } %>
+      <%= f.text_field :origin, class: "character-section-input", placeholder: "Origin" %>
+    </div>
+  </div>
+
+  <%# Right column %>
+  <div class="character-right">
+    <div class="character-actions">
+      <%= f.submit class: "btn btn-primary" %>
+    </div>
+    <div class="character-section">
+      <h3>Skills</h3>
+      <%= f.text_area :skills, class: "character-section-input", rows: 3 %>
+    </div>
+    <div class="character-section">
+      <h3><%= unique_label %></h3>
+      <%= f.text_field unique_field, class: "character-section-input", required: true %>
+    </div>
+    <div class="character-section">
+      <h3>Description</h3>
+      <%= f.text_area :description, class: "character-section-input", rows: 5 %>
+    </div>
+  </div>
+<% end %>
