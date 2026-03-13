@@ -59,7 +59,7 @@
         <div class="picture-placeholder">👹</div>
       <% end %>
     </div>
-    <div class="hunt-show-label"><%= link_to @hunt.monster.name, monster_path(@hunt.monster) %></div>
+    <div class="hunt-show-label"><%= link_to @hunt.monster.name.presence || @hunt.monster.race, monster_path(@hunt.monster) %></div>
     <div class="hunt-show-sublabel">
       Rank <%= @hunt.monster.rank %> Race <%= @hunt.monster.race %>
     </div>

@@ -24,13 +24,14 @@
       <%= f.file_field :portrait, class: "character-section-input", accept: "image/*" %>
     </div>
     <div class="character-name">
-      <%= f.text_field :name, class: "character-section-input", placeholder: "Name", required: true %>
+      <%= f.text_field :name, class: "character-section-input", placeholder: "Name", required: name_required %>
     </div>
     <div class="character-bottom-meta">
       <%= f.select :rank, ["SSS","SS","S","A","B","C","D","E","F"],
-          { prompt: "Rank" },
-          { class: "character-section-input" } %>
-      <%= f.text_field :origin, class: "character-section-input", placeholder: "Origin" %>
+    { prompt: "Rank" },
+    { class: "character-section-input", required: true } %>
+      <h3><%= unique_label %></h3>
+      <%= f.text_field unique_field, class: "character-section-input", required: true %>
     </div>
   </div>
 
@@ -40,12 +41,11 @@
       <%= f.submit class: "btn btn-primary" %>
     </div>
     <div class="character-section">
-      <h3>Skills</h3>
-      <%= f.text_area :skills, class: "character-section-input", rows: 3 %>
+      <%= f.text_field :origin, class: "character-section-input", placeholder: "Origin" %>
     </div>
     <div class="character-section">
-      <h3><%= unique_label %></h3>
-      <%= f.text_field unique_field, class: "character-section-input", required: true %>
+      <h3>Skills</h3>
+      <%= f.text_area :skills, class: "character-section-input", rows: 3 %>
     </div>
     <div class="character-section">
       <h3>Description</h3>

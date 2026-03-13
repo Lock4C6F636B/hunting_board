@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_11_185029) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_13_211618) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -44,7 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_185029) do
     t.text "description"
     t.string "name", null: false
     t.string "origin"
-    t.string "profession"
+    t.string "profession", null: false
     t.string "rank", null: false
     t.text "skills"
     t.datetime "updated_at", null: false
@@ -55,11 +55,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_185029) do
     t.datetime "created_at", null: false
     t.date "end_date"
     t.bigint "hunters_id", null: false
-    t.string "location"
+    t.string "location", null: false
     t.bigint "monsters_id", null: false
     t.text "notes"
-    t.date "start_date"
-    t.string "status"
+    t.date "start_date", null: false
+    t.string "status", null: false
     t.datetime "updated_at", null: false
     t.index ["hunters_id"], name: "index_hunts_on_hunters_id"
     t.index ["monsters_id"], name: "index_hunts_on_monsters_id"

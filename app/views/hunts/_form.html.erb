@@ -22,10 +22,10 @@
 
     <div class="form-group">
       <%= f.label :monsters_id, "Monster" %>
-      <%= f.select :monsters_id, 
-          @monsters.map { |m| [m.name, m.id] }, 
-          { prompt: "Select a monster" }, 
-          { class: "form-control", required: true } %>
+      <%= f.select :monsters_id,
+      @monsters.map { |m| [m.name.presence || m.race, m.id] },
+      { prompt: "Select a monster" },
+      { class: "form-control", required: true } %>
     </div>
   </div>
 

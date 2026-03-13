@@ -1,10 +1,6 @@
-<div class="page-header">
-  <h1>Register Hunter</h1>
-  <%= link_to "← Back", hunters_path, class: "btn" %>
-</div>
-
 <%= render "shared/character_form", 
     character: @character, \
     unique_field: :profession, 
-    unique_label: "Profession" 
+    unique_label: "Profession",
+    name_required: true
 %>

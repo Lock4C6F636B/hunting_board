@@ -1,10 +1,6 @@
-<div class="page-header">
-  <h1>Add Monster</h1>
-  <%= link_to "← Back", monsters_path, class: "btn" %>
-</div>
-
 <%= render "shared/character_form", 
     character: @character, 
     unique_field: :race, 
-    unique_label: "Race" 
+    unique_label: "Race",
+    name_required: false 
 %>
