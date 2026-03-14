@@ -8,7 +8,7 @@ class Monster < ApplicationRecord
   	validate :portrait_is_image
 
   	private
-  	def portrait_is_image
+  	def portrait_is_image #i like to validate that picture is actually picture... i dont know why that is not default
   	  return unless portrait.attached?
   	  unless portrait.content_type.start_with?("image/")
   	    errors.add(:portrait, "must be an image")

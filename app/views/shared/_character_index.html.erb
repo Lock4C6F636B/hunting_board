@@ -1,23 +1,26 @@
-<div class="character-grid">
+<div class="character-index-grid">
   <% characters.each do |character| %>
-    <%= link_to show_path.(character), class: "character-card" do %>
-      <div class="character-card-image">
+    <%= link_to show_path.(character), class: "character-index-card" do %>
+      <div class="character-index-card-image">
         <% if character.portrait.attached? %>
-          <%= image_tag character.portrait, alt: character.name %>
+          <%= image_tag character.portrait, alt: "" %>
         <% else %>
-          <%= placeholder_icon %>
+          <div class="picture-placeholder"><%= placeholder_icon %></div>
         <% end %>
       </div>
-      <div class="character-card-body">
-        <div class="character-card-name"><%= character.name %></div>
-        <div class="character-card-meta">
+
+      <div class="character-index-card-body">
+        <div class="character-index-card-name"><%= character.name %></div>
+        <div class="character-index-card-meta">
           <span class="badge badge-rank">Rank: <%= character.rank %></span>
-          <span class="badge badge-spec"><%= unique_label %>: <%= character.send(unique_field) %></span>
+          <span class="badge"><%= unique_label %>: <%= character.send(unique_field) %></span>
         </div>
+
         <% if character.origin.present? %>
-          <p class="character-card-desc">Origin: <%= character.origin %></p>
+          <p class="character-index-card-desc">Origin: <%= character.origin %></p>
         <% end %>
       </div>
+
     <% end %>
   <% end %>
 </div>

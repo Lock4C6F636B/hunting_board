@@ -3,7 +3,7 @@
   <div class="character-left">
     <div class="character-picture">
       <% if character.portrait.attached? %>
-        <%= image_tag character.portrait, alt: character.name %>
+        <%= image_tag character.portrait, alt: "" %>
       <% else %>
         <div class="picture-placeholder"><%= placeholder_icon %></div>
       <% end %>
@@ -11,16 +11,17 @@
     <div class="character-name"><%= character.name %></div>
     <div class="character-bottom-meta">
       <span class="badge badge-rank">Rank <%= character.rank %></span>
-      <span class="badge badge-spec"><%= unique_label %>: <%= character.send(unique_field) %></span>
+      <span class="badge"><%= unique_label %>: <%= character.send(unique_field) %></span>
     </div>
   </div>
+
 
   <%# Right column %>
   <div class="character-right">
     <div class="character-actions">
-      <%= link_to "Hunts", hunts_path(hunts_filter), class: "btn btn-sm" %>
-      <%= link_to "Edit", edit_path, class: "btn btn-sm btn-secondary" %>
-      <%= link_to "Delete", delete_path, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+      <%= link_to "Hunts", hunts_path(hunts_filter), class: "btn" %>
+      <%= link_to "Edit", edit_path, class: "btn" %>
+      <%= link_to "Delete", delete_path, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
     </div>
 
     <% if character.origin.present? %>

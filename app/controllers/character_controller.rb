@@ -30,8 +30,9 @@ class CharacterController < ApplicationController
   end
 
   def update
+    #if picture is present, make sure it is picture
     if child_params[:portrait].present? && @character.portrait.attached
-      @character.portrait.purge if
+      @character.portrait.purge
     end
     
     if @character.update(child_params)

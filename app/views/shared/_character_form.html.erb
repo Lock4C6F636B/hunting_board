@@ -12,36 +12,37 @@
 
   <%# Left column %>
   <div class="character-left">
-    <div class="character-form-picture">
+    <div class="character-picture">
       <% if character.portrait.attached? %>
-        <%= image_tag character.portrait, alt: character.name %>
+        <%= image_tag character.portrait, alt: "" %>
       <% else %>
         <img class="character-preview-image" style="display:none;" />
       <% end %>
     </div>
-    <div class="character-section">
-      <h3>Portrait</h3>
-      <%= f.file_field :portrait, class: "character-section-input", accept: "image/*" %>
-    </div>
     <div class="character-name">
-      <%= f.text_field :name, class: "character-section-input", placeholder: "Name", required: name_required %>
+      <%= f.text_field :name, class: "character-name-input", placeholder: "Name", required: name_required %>
     </div>
     <div class="character-bottom-meta">
-      <%= f.select :rank, ["SSS","SS","S","A","B","C","D","E","F"],
-    { prompt: "Rank" },
-    { class: "character-section-input", required: true } %>
-      <h3><%= unique_label %></h3>
-      <%= f.text_field unique_field, class: "character-section-input", required: true %>
+      <span class="badge badge-rank">Rank:
+        <%= f.select :rank, ["SSS","SS","S","A","B","C","D","E","F"],
+            { prompt: "" },
+            { class: "character-rank-input", required: true } %>
+      </span>
+      <span class="badge"><%= unique_label %>:
+        <%= f.text_field unique_field, class: "character-unique-input", required: true %>
+      </span>
     </div>
+
+    
   </div>
 
   <%# Right column %>
   <div class="character-right">
     <div class="character-actions">
-      <%= f.submit class: "btn btn-primary" %>
+      <%= f.submit class: "btn" %>
     </div>
     <div class="character-section">
-      <%= f.text_field :origin, class: "character-section-input", placeholder: "Origin" %>
+      <%= f.text_field :origin, class: "character-card-desc-input", placeholder: "Origin" %>
     </div>
     <div class="character-section">
       <h3>Skills</h3>
@@ -50,6 +51,11 @@
     <div class="character-section">
       <h3>Description</h3>
       <%= f.text_area :description, class: "character-section-input", rows: 5 %>
+    </div>
+
+    <div class="character-section">
+      <h3>upload portrait</h3>
+      <%= f.file_field :portrait, class: "character-section-input", accept: "image/*" %>
     </div>
   </div>
 <% end %>
