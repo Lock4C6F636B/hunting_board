@@ -1,23 +1,31 @@
+<div class="page-header">
+  <h1>Hunt Records</h1>
+  <%= link_to "+ New Hunt", new_hunt_path, class: "btn btn-primary" %>
+</div>
+
 <div class="hunt-list">
   <% @hunts.each do |hunt| %>
-    <%= link_to hunt_path(hunt), class: "hunt-row" do %>
+    <div class="hunt-row">
       <div class="hunt-row-participants">
         <span class="hunt-row-name"><%= hunt.hunter.name %></span>
         <span class="hunt-row-vs">vs</span>
         <span class="hunt-row-name"><%= hunt.monster.name.presence || hunt.monster.race %></span>
       </div>
+
       <div class="hunt-row-meta">
         <% if hunt.location.present? %>
           <span>📍 <%= hunt.location %></span>
         <% end %>
         <span><%= hunt.start_date&.strftime("%b %d, %Y") %></span>
+        <span><%= hunt.end_date&.strftime("%b %d, %Y") %></span>
         <span class="status-badge status-<%= hunt.status %>"><%= hunt.status %></span>
       </div>
+
       <div class="hunt-row-actions">
-        <%= link_to "Edit", edit_hunt_path(hunt), class: "btn btn-sm btn-secondary" %>
-        <%= link_to "Delete", hunt_path(hunt), data: { turbo_method: :delete, turbo_confirm: "Delete this hunt record?" }, class: "btn btn-sm btn-danger" %>
+        <%= link_to "View", hunt_path(hunt), class: "btn" %>
+        <%= link_to "Edit", edit_hunt_path(hunt), class: "btn" %>
+        <%= link_to "Delete", hunt_path(hunt), data: { turbo_method: :delete, turbo_confirm: "Delete this hunt record?" }, class: "btn btn-danger" %>
       </div>
-    <% end %>
+    </div>
   <% end %>
-</div>
 </div>

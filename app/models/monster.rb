@@ -1,5 +1,25 @@
 class Monster < ApplicationRecord
-	has_one_attached :portrait
+	has_one_attached :portrait, dependent: :purge
+  	has_many :hunts, foreign_key: :monsters_id, dependent: :destroy
 
-	validates :rank, inclusion: { in: %w[SSS SS S A B C D E F] }
+  	validates :name, uniqueness: true, allow_nil: true
+  	validates :race, presence: true
+  	validates :rank, presence: true, inclusion: { in: %w[SSS SS S A B C D E F] }
+  	validate :portrait_is_image
+
+  	private
+  	def portrait_is_image
+  	  return unless portrait.attached?
+  	  unless portrait.content_type.start_with?("image/")
+  	    errors.add(:portrait, "must be an image")
+  	    portrait.purge
+  	    return
+  	  end
+  	  begin
+  	    MiniMagick::Image.read(portrait.download)
+  	  rescue MiniMagick::Error
+  	    errors.add(:portrait, "must be a valid image")
+  	    portrait.purge
+  	  end
+  	end
 end

@@ -61,7 +61,8 @@ class HuntsController < ApplicationController
       @hunt = Hunt.find(params[:id])
     end
 
-    def hunt_params
-  		params.require(:hunt).permit(:hunters_id, :monsters_id, :location, :start_date, :end_date, :status, :notes)
-	end
+    def end_date_after_start_date
+      return unless start_date.present? && end_date.present?
+      errors.add(:end_date, "must be after start date") if end_date <= start_date
+    end
 end

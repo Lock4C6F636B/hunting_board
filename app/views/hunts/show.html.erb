@@ -2,27 +2,28 @@
   <h1><%= @hunt.hunter.name %> vs <%= @hunt.monster.name %></h1>
   <div>
     <%= link_to "← Hunts", hunts_path, class: "btn" %>
-    <%= link_to "Edit", edit_hunt_path(@hunt), class: "btn btn-secondary" %>
+    <%= link_to "Edit", edit_hunt_path(@hunt), class: "btn" %>
     <%= link_to "Delete", hunt_path(@hunt), data: { turbo_method: :delete, turbo_confirm: "Delete this hunt?" }, class: "btn btn-danger" %>
   </div>
 </div>
 
 <div class="hunt-show">
-
   <%# Left - Hunter %>
   <div class="hunt-show-side">
-    <div class="hunt-show-picture">
+    <div class="hunt-show-picture-box">
       <% if @hunt.hunter.portrait.attached? %>
-        <%= image_tag @hunt.hunter.portrait, alt: @hunt.hunter.name %>
+        <%= image_tag @hunt.hunter.portrait, alt: "" %>
       <% else %>
         <div class="picture-placeholder">⚔️</div>
       <% end %>
     </div>
     <div class="hunt-show-label"><%= link_to @hunt.hunter.name, hunter_path(@hunt.hunter) %></div>
     <div class="hunt-show-sublabel">
-      Rank <%= @hunt.hunter.rank %> Profession <%= @hunt.hunter.profession %>
+      <span class="badge badge-rank">Rank: <%= @hunt.hunter.rank %></span>
+      <span class="badge badge-unique">Profession: <%= @hunt.hunter.profession %></span>
     </div>
   </div>
+
 
   <%# Middle - Hunt details %>
   <div class="hunt-show-center">
@@ -50,9 +51,10 @@
     <% end %>
   </div>
 
+
   <%# Right - Monster %>
   <div class="hunt-show-side">
-    <div class="hunt-show-picture">
+    <div class="hunt-show-picture-box">
       <% if @hunt.monster.portrait.attached? %>
         <%= image_tag @hunt.monster.portrait, alt: @hunt.monster.name %>
       <% else %>
@@ -61,7 +63,8 @@
     </div>
     <div class="hunt-show-label"><%= link_to @hunt.monster.name.presence || @hunt.monster.race, monster_path(@hunt.monster) %></div>
     <div class="hunt-show-sublabel">
-      Rank <%= @hunt.monster.rank %> Race <%= @hunt.monster.race %>
+      <span class="badge badge-rank">Rank: <%= @hunt.monster.rank %></span>
+      <span class="badge badge-unique">Race: <%= @hunt.monster.race %></span>
     </div>
   </div>
 

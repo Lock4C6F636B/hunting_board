@@ -30,6 +30,10 @@ class CharacterController < ApplicationController
   end
 
   def update
+    if child_params[:portrait].present? && @character.portrait.attached
+      @character.portrait.purge if
+    end
+    
     if @character.update(child_params)
       redirect_to @character
     else
