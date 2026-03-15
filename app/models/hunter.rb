@@ -10,13 +10,11 @@ class Hunter < ApplicationRecord
   	private
   	def portrait_is_image #i like to validate that picture is actually picture... i dont know why that is not default
   	  return unless portrait.attached?
-  	  unless portrait.content_type.start_with?("image/")
-  	    errors.add(:portrait, "must be an image")
-  	    portrait.purge
-  	    return
-  	  end
+  	  return unless portrait.blob.present?
+  	  return unless portrait.blob.previously_new_record? # only validate new uploads
+  	  
   	  begin
-  	    MiniMagick::Image.read(portrait.download)
+  	    MiniMagick::Image.read(portrait.blob.download) #actually read image
   	  rescue MiniMagick::Error
   	    errors.add(:portrait, "must be a valid image")
   	    portrait.purge

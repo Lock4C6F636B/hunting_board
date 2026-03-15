@@ -3,12 +3,22 @@ function setupImagePreview() {
   if (!fileInput) return;
   
   fileInput.addEventListener('change', function(e) {
-    const preview = document.querySelector('.character-preview-image');
-    if (!preview) return;
-    preview.src = URL.createObjectURL(e.target.files[0]);
-    preview.style.display = 'block';
+    const container = document.querySelector('.character-picture');
+    if (!container) return;
+    
+    let img = container.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'contain';
+      container.appendChild(img);
+    }
+    img.src = URL.createObjectURL(e.target.files[0]);
+    img.style.display = 'block';
   });
 }
+
 
 document.addEventListener('turbo:load', setupImagePreview);
 document.addEventListener('turbo:render', setupImagePreview);

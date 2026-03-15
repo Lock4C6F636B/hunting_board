@@ -15,8 +15,6 @@
     <div class="character-picture">
       <% if character.portrait.attached? %>
         <%= image_tag character.portrait, alt: "" %>
-      <% else %>
-        <img class="character-preview-image" style="display:none;" />
       <% end %>
     </div>
     <div class="character-name">

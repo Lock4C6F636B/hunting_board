@@ -1,6 +1,17 @@
+=begin
+this is template class for hunters and monsters
+i purposely designed hunter and monster to be as similiar as possible.
+only difference is Hunter has "profession" and monster has "race"
+
+It is minor difference, but for models/tables i would need to make additional tables
+or i could ignore similiarity and make two normal tables. One for hunters one for monsters
+
+...So only controller has template class, models do not
+=end
+
 class CharacterController < ApplicationController
   before_action :set_character, only: %i[show edit update destroy]
-  #call set product before show, edit, update, destroy
+  #call set character before show, edit, update, destroy
 
   #Read-----------------------------------------------
   def index
@@ -30,12 +41,14 @@ class CharacterController < ApplicationController
   end
 
   def update
-    #if picture is present, make sure it is picture
-    if child_params[:portrait].present? && @character.portrait.attached
-      @character.portrait.purge
+    if @character.portrait.attached? #get old one before replacing with new one
+      old_blob = @character.portrait.blob 
     end
-    
-    if @character.update(child_params)
+  
+    if @character.update(child_params) #update model
+      if old_blob && @character.portrait.blob != old_blob #if portrait is new, delete the old blob
+        old_blob.purge
+      end
       redirect_to @character
     else
       render :edit, status: :unprocessable_entity
@@ -55,9 +68,9 @@ class CharacterController < ApplicationController
      	@character = child_model.find(params[:id])
    	end
 
-   	def child_params
-  		raise NotImplementedError
-	end
+   	def child_params #parameters of what from http input form can get to model
+  		raise NotImplementedError #children have different parameter, need to implement themselves
+	  end
 
    	def child_model
     	raise NotImplementedError

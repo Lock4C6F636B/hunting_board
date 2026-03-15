@@ -3,9 +3,9 @@ class HuntsController < ApplicationController
   #call set product before show, edit, update, destroy
 
   def index
-    if params[:hunter_id]
+    if params[:hunter_id] #if we are coming from hunters_show
       @hunts = Hunt.where(hunters_id: params[:hunter_id]).includes(:hunter, :monster)
-    elsif params[:monster_id]
+    elsif params[:monster_id] #if we are coming from monsters_show
       @hunts = Hunt.where(monsters_id: params[:monster_id]).includes(:hunter, :monster)
     else
       @hunts = Hunt.all.includes(:hunter, :monster)
@@ -24,10 +24,12 @@ class HuntsController < ApplicationController
   end
 
   def create
-  	@hunt = Hunt.new(hunt_params)
+    @hunt = Hunt.new(hunt_params)
     if @hunt.save
       redirect_to @hunt
     else
+      @hunters = Hunter.all.order(:name)
+      @monsters = Monster.all.order(:name)
       render :new, status: :unprocessable_entity
     end
   end
@@ -43,6 +45,8 @@ class HuntsController < ApplicationController
   	if @hunt.update(hunt_params)
       redirect_to @hunt
     else
+      @hunters = Hunter.all.order(:name)
+      @monsters = Monster.all.order(:name)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -61,8 +65,7 @@ class HuntsController < ApplicationController
       @hunt = Hunt.find(params[:id])
     end
 
-    def end_date_after_start_date
-      return unless start_date.present? && end_date.present?
-      errors.add(:end_date, "must be after start date") if end_date <= start_date
+    def hunt_params
+      params.require(:hunt).permit(:hunters_id, :monsters_id, :location, :start_date, :end_date, :status, :notes)
     end
 end

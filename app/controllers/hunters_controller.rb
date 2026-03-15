@@ -6,7 +6,7 @@ class HuntersController < CharacterController
   	end
 
    	def child_params
-      params.require(:hunter).permit(:name, :race, :rank, :skills, :origin, :description, :portrait).tap do |p|
+      params.require(:hunter).permit(:name, :profession, :rank, :skills, :origin, :description, :portrait).tap do |p|
         %i[skills origin description].each { |f| p[f] = nil if p[f].blank? }
       end
     end
